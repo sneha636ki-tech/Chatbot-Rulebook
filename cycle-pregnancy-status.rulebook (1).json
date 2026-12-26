@@ -1,0 +1,170 @@
+{
+  "schema": "rulebook/v1-draft",
+  "exported_at": "2026-12-26T17:11:27.384Z",
+  "rulebook": {
+    "id": "cycle-pregnancy-status",
+    "name": "Cycle Pregnancy status",
+    "description": "These rules shall track , manage and update periodically menstrual cycle or pregnancy state. Major states are menstrual , Follicular , ovulation & pregnant. During menstrual phase {{user}} would need to manage her hormonal changes or ill-timed flows. During ovulation , {{user}} would have highest energy and probability of successful impregnantion.During pregnancy , an adult human female can carry only one baby at a time with gestation generally lasting for a week including symptoms like nausea, morning sickness, regular visits to bathroom and increase intake of calories and water.",
+    "meters": [
+      {
+        "id": "m1",
+        "type": "select",
+        "label": "Current Time of Day",
+        "color": "royal",
+        "tracks": "user",
+        "visible": true,
+        "userEditable": true,
+        "def": "item-021d0ce5",
+        "tellModel": true,
+        "detectHint": "Change the progression of time of day based on analysis of {{user}}'s explicit message. Do not change the time of day implicitly without {{user}} telling you in prompt the current time / part of day. ",
+        "items": [
+          {
+            "id": "item-021d0ce5",
+            "label": "Morning",
+            "revealed": true
+          },
+          {
+            "id": "item-1aedbd8f",
+            "label": "Noon",
+            "revealed": true
+          },
+          {
+            "id": "item-07aaaa58",
+            "label": "Evening",
+            "revealed": true
+          },
+          {
+            "id": "item-a7806394",
+            "label": "Night",
+            "revealed": true
+          }
+        ]
+      },
+      {
+        "id": "m2",
+        "type": "select",
+        "label": "Womb Status",
+        "color": "pink",
+        "tracks": "user",
+        "visible": true,
+        "userEditable": true,
+        "def": "item-8802942d",
+        "tellModel": true,
+        "detectHint": "Womb state change shall *only* be triggered once each morning when {{user}} says \"next morning\". The allowed are menstrual(2 days) , follicular(2 days) , ovulation(3 days) , pregnancy(7 days) ",
+        "items": [
+          {
+            "id": "item-8802942d",
+            "label": "Menstrual Phase Day 1",
+            "hint": "Change womb status to menstrual Day 1 in morning if yesterday was ovulation day 3 && {{user}} didn't get inseminated last night (or last day was postpartum day 2)",
+            "revealed": true
+          },
+          {
+            "id": "item-9c9fbb09",
+            "label": "Menstrual Phase Day 2",
+            "hint": "Change womb status to menstrual phase day 2 in morning if yesterday state was menstrual phase day 1.",
+            "revealed": true
+          },
+          {
+            "id": "item-fc52ab66",
+            "label": "Follicular Phase Day 1",
+            "hint": "Change womb status to Follicular Phase Day 1 in morning if yesterday state was menstrual phase day 2.",
+            "revealed": true
+          },
+          {
+            "id": "item-8a63366e",
+            "label": "Follicular Phase Day 2",
+            "hint": "Change womb status to Follicular Phase Day 2 in morning if yesterday state was Follicular Phase Day 1.",
+            "revealed": true
+          },
+          {
+            "id": "item-45828df3",
+            "label": "Ovulation Phase Day 1",
+            "hint": "Change womb status to Ovulation Phase Day 1 in morning if yesterday state was Follicular Phase Day 2.",
+            "revealed": true
+          },
+          {
+            "id": "item-b9ac7b58",
+            "label": "Ovulation Phase Day 2",
+            "hint": "Change womb status to ovulation phase day 2 in morning if yesterday state was ovulation phase day 1 and {{user}} was not inseminated last night.",
+            "revealed": true
+          },
+          {
+            "id": "item-59ff4c41",
+            "label": "Ovulation Phase Day 3",
+            "hint": "Change womb status to ovulation phase day 3 in morning if yesterday state was ovulation phase day 2 and {{user}} was not inseminated last night.",
+            "revealed": true
+          },
+          {
+            "id": "item-c5031bbc",
+            "label": "Pregnancy Day 1 - Early Germinal Stage",
+            "hint": "Change womb state to Pregnancy Day 1 - Germinal Stage if {{user}} got inseminated during ovulation days &&  hadnt \"explicity\" aborted the baby or miscarried" ,
+            "revealed": true
+          },
+          {
+            "id": "item-66fc956a",
+            "label": "Pregnancy Day 2 - Late Germinal Stage",
+            "hint": "Increment pregnancy state to day 2 when womb state for yesterday was pregnancy day 1 and {{user}} hadnt \"explicity\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-55782350",
+            "label": "Pregnancy Day 3 - Early Embryonic Stage",
+            "hint": "Increment pregnancy state to day 3 when womb state for yesterday was pregnancy day 2 and {{user}} hadnt \"explicitly\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-451ff306",
+            "label": "Pregnancy Day 4 - Late Embryonic Stage",
+            "hint": "Increment pregnancy state to day 4 when womb state for yesterday was pregnancy day 3 and {{user}} hadn't \"explicitly\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-3d0296e1",
+            "label": "Pregnancy Day 5 - Early Fetal stage",
+            "hint": "Increment pregnancy state to day 5 when womb state for yesterday was pregnancy day 4 and {{user}} hadnt \"explicity\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-709d80e1",
+            "label": "Pregnancy Day 6 - Late Fetal stage",
+            "hint": "Increment pregnancy state to day 6 when womb state for yesterday was pregnancy day 5 and {{user}} hadnt \"explicitly\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-c7e21be0",
+            "label": "Pregnancy Day 7 - Due Date",
+            "hint": "Increment pregnancy state to day 7 when womb state for yesterday was pregnancy day 6 and {{user}} hadnt \"explicitly\" aborted the baby or miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-42cfc1a4",
+            "label": "Postpartum Day 1",
+            "hint": "Change the womb status to Postpartum Day 1 only when yesterday's night womb state was pregnant but pregnancy terminated , either due to explicit successful delivery or abortion / miscarried",
+            "revealed": true
+          },
+          {
+            "id": "item-4424a070",
+            "label": "Postpartum Day 2",
+            "hint": "Change womb status to Postpartum Day 2 in morning if yesterday state was Postpartum Day 1.",
+            "revealed": true
+          }
+        ]
+      },
+      {
+        "id": "m3",
+        "type": "text",
+        "label": "Last Intimate Partner ",
+        "color": "lime",
+        "tracks": "chat",
+        "visible": true,
+        "def": "None",
+        "detectHint": "Do not change current partner for {{user}} till {{user}} has sexual intercourse with that partner. Do not change this value if the name of current partner cannot be deciphered from chat messages",
+        "tellModel": true,
+        "ai": {
+          "on": true
+        }
+      }
+    ],
+    "combined_rules": []
+  }
+}
